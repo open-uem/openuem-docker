@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenUEM-DB</Name>
+  <Repository>postgres:17</Repository>
+  <Registry>https://hub.docker.com/_/postgres</Registry>
+  <Network>openuem</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/open-uem/openuem-docker</Support>
+  <Project>https://openuem.eu</Project>
+  <Overview>PostgreSQL database for the OpenUEM stack. Part 1 of 8 — install the whole set of OpenUEM-* containers. Required custom docker network "openuem" (docker network create openuem).</Overview>
+  <Category>Network:Other Tools:Utilities</Category>
+  <TemplateURL>https://raw.githubusercontent.com/open-uem/openuem-docker/main/unraid/openuem-db.xml</TemplateURL>
+  <Icon>https://avatars.githubusercontent.com/u/184196849?v=4</Icon>
+  <ExtraParams>--restart=always</ExtraParams>
+  <PostArgs>-p 5434</PostArgs>
+  <Config Name="Postgres user" Target="POSTGRES_USER" Default="openuem" Mode="" Description="Database user." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Postgres password" Target="POSTGRES_PASSWORD" Default="openuem" Mode="" Description="Database password — change in production." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Postgres database" Target="POSTGRES_DB" Default="openuem" Mode="" Description="Database name." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Postgres port" Target="POSTGRES_PORT" Default="5434" Mode="" Description="Internal port postgres listens on (must match -p argument and DATABASE_URL)." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data path" Target="/var/lib/postgresql/data" Default="/mnt/user/appdata/openuem/postgres" Mode="rw" Description="PostgreSQL data directory." Type="Path" Display="always" Required="true" Mask="false"/>
+</Container>

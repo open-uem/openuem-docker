@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenUEM-Console</Name>
+  <Repository>openuem/openuem-console</Repository>
+  <Registry>https://hub.docker.com/r/openuem/openuem-console</Registry>
+  <Network>openuem</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/open-uem/openuem-docker</Support>
+  <Project>https://openuem.eu</Project>
+  <Overview>OpenUEM web console — the management UI for the whole stack. Install after OpenUEM-DB, OpenUEM-Certs (completed), OpenUEM-NATS and the workers are running.</Overview>
+  <Category>Network:Other Tools:Utilities</Category>
+  <WebUI>https://[IP]:[PORT:1323]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/open-uem/openuem-docker/main/unraid/openuem-console.xml</TemplateURL>
+  <Icon>https://avatars.githubusercontent.com/u/184196849?v=4</Icon>
+  <ExtraParams>--restart=always</ExtraParams>
+  <PostArgs>start</PostArgs>
+  <Config Name="TZ" Target="TZ" Default="Europe/Prague" Mode="" Description="Timezone." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="NATS servers" Target="NATS_SERVERS" Default="openuem-nats-server:4433" Mode="" Description="NATS server address." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database URL" Target="DATABASE_URL" Default="postgres://openuem:openuem@openuem-db:5434/openuem" Mode="" Description="PostgreSQL connection string." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="JWT key" Target="JWT_KEY" Default="" Mode="" Description="Random 32+ character string — CHANGE THIS." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Server name" Target="SERVER_NAME" Default="console.openuem.example" Mode="" Description="Console hostname (must match generated certificate)." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Console port" Target="CONSOLE_PORT" Default="1323" Mode="" Description="Console HTTPS port." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Auth port" Target="AUTH_PORT" Default="1324" Mode="" Description="Agent/console auth port." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Domain" Target="DOMAIN" Default="openuem.example" Mode="" Description="Base domain." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Organization" Target="ORGNAME" Default="OpenUEM" Mode="" Description="Certificate organization name." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Province" Target="ORGPROVINCE" Default="Valladolid" Mode="" Description="Certificate province." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Locality" Target="ORGLOCALITY" Default="Valladolid" Mode="" Description="Certificate locality." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Address" Target="ORGADDRESS" Default="" Mode="" Description="Certificate address." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Country" Target="COUNTRY" Default="ES" Mode="" Description="Two-letter country code." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Reverse proxy host" Target="REVERSE_PROXY_SERVER" Default="" Mode="" Description="Optional reverse proxy hostname." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Reverse proxy auth port" Target="REVERSE_PROXY_AUTH_PORT" Default="" Mode="" Description="Optional reverse proxy auth port." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Re-enable cert auth" Target="RE_ENABLE_CERTIFICATES_AUTH" Default="" Mode="" Description="Optional: re-enable certificate auth." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Re-enable password auth" Target="RE_ENABLE_PASSWD_AUTH" Default="" Mode="" Description="Optional: re-enable password auth." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Reset admin user" Target="RESET_OPENUEM_USER" Default="" Mode="" Description="Optional: reset the openuem console user." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Console port (host)" Target="1323" Default="1323" Mode="tcp" Description="Console web UI port." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Auth port (host)" Target="1324" Default="1324" Mode="tcp" Description="Auth port published to the host." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Console cert" Target="/bin/certificates/console.cer" Default="/mnt/user/appdata/openuem/certificates/console/console.cer" Mode="ro" Description="Generated console certificate." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Console key" Target="/bin/certificates/console.key" Default="/mnt/user/appdata/openuem/certificates/console/console.key" Mode="ro" Description="Generated console key." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="SFTP key" Target="/bin/certificates/sftp.key" Default="/mnt/user/appdata/openuem/certificates/console/sftp.key" Mode="ro" Description="Generated SFTP key." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="CA cert" Target="/bin/certificates/ca.cer" Default="/mnt/user/appdata/openuem/certificates/ca/ca.cer" Mode="ro" Description="Generated CA certificate." Type="Path" Display="always" Required="true" Mask="false"/>
+</Container>
