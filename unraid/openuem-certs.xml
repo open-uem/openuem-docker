@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenUEM-Certs</Name>
+  <Repository>openuem/openuem-cert-manager</Repository>
+  <Registry>https://hub.docker.com/r/openuem/openuem-cert-manager</Registry>
+  <Network>openuem</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/open-uem/openuem-docker</Support>
+  <Project>https://openuem.eu</Project>
+  <Overview>OpenUEM certificate bootstrap. Runs ONCE to generate the CA, server certs and nats.cfg — do NOT enable autostart. Install OpenUEM-DB first, start this container, wait for it to exit successfully, then install the remaining OpenUEM containers.</Overview>
+  <Category>Network:Other Tools:Utilities</Category>
+  <TemplateURL>https://raw.githubusercontent.com/open-uem/openuem-docker/main/unraid/openuem-certs.xml</TemplateURL>
+  <Icon>https://avatars.githubusercontent.com/u/184196849?v=4</Icon>
+  <ExtraParams>--entrypoint /bin/configure.sh</ExtraParams>
+  <PostArgs></PostArgs>
+  <Config Name="Organization" Target="ORGNAME" Default="OpenUEM" Mode="" Description="Certificate organization name." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Province" Target="ORGPROVINCE" Default="Valladolid" Mode="" Description="Certificate province." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Locality" Target="ORGLOCALITY" Default="Valladolid" Mode="" Description="Certificate locality." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Address" Target="ORGADDRESS" Default="" Mode="" Description="Certificate address." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Country" Target="COUNTRY" Default="ES" Mode="" Description="Two-letter country code." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Domain" Target="DOMAIN" Default="openuem.example" Mode="" Description="Base domain for generated certificates." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="OCSP URL" Target="OCSP" Default="http://openuem-ocsp-responder:8000" Mode="" Description="URL of the OCSP responder container." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database URL" Target="DATABASE_URL" Default="postgres://openuem:openuem@openuem-db:5434/openuem" Mode="" Description="PostgreSQL connection string." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Server name" Target="SERVER_NAME" Default="console.openuem.example" Mode="" Description="Console hostname written into certificates." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Reverse proxy host" Target="REVERSE_PROXY_SERVER" Default="" Mode="" Description="Optional reverse proxy hostname." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="NATS server" Target="NATS_SERVER" Default="openuem-nats-server" Mode="" Description="NATS hostname written into certificates." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="NATS port" Target="NATS_PORT" Default="4433" Mode="" Description="NATS port." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Certificates dir" Target="/certificates" Default="/mnt/user/appdata/openuem/certificates" Mode="rw" Description="Generated certificates shared with all OpenUEM containers." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="NATS config dir" Target="/etc/nats" Default="/mnt/user/appdata/openuem/nats" Mode="rw" Description="Generated nats.cfg shared with the NATS container." Type="Path" Display="always" Required="true" Mask="false"/>
+</Container>

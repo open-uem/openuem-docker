@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenUEM-NATS</Name>
+  <Repository>nats:latest</Repository>
+  <Registry>https://hub.docker.com/_/nats</Registry>
+  <Network>openuem</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/open-uem/openuem-docker</Support>
+  <Project>https://openuem.eu</Project>
+  <Overview>NATS messaging server for OpenUEM. Requires generated certificates and nats.cfg from the OpenUEM-Certs bootstrap container.</Overview>
+  <Category>Network:Other Tools:Utilities</Category>
+  <TemplateURL>https://raw.githubusercontent.com/open-uem/openuem-docker/main/unraid/openuem-nats.xml</TemplateURL>
+  <Icon>https://avatars.githubusercontent.com/u/184196849?v=4</Icon>
+  <ExtraParams>--restart=always</ExtraParams>
+  <PostArgs>-c /etc/nats.cfg</PostArgs>
+  <Config Name="NATS server" Target="NATS_SERVER" Default="openuem-nats-server" Mode="" Description="Advertised NATS hostname." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="NATS port" Target="NATS_PORT" Default="4433" Mode="" Description="NATS port (container and host)." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Organization" Target="ORGNAME" Default="OpenUEM" Mode="" Description="Certificate organization name." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Province" Target="ORGPROVINCE" Default="Valladolid" Mode="" Description="Certificate province." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Locality" Target="ORGLOCALITY" Default="Valladolid" Mode="" Description="Certificate locality." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Address" Target="ORGADDRESS" Default="" Mode="" Description="Certificate address." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Country" Target="COUNTRY" Default="ES" Mode="" Description="Two-letter country code." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="NATS port (host)" Target="4433" Default="4433" Mode="tcp" Description="NATS port published to the host for agents." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="NATS cert" Target="/etc/nats-certificates/nats.cer" Default="/mnt/user/appdata/openuem/certificates/nats/nats.cer" Mode="ro" Description="Generated NATS certificate." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="NATS key" Target="/etc/nats-certificates/nats.key" Default="/mnt/user/appdata/openuem/certificates/nats/nats.key" Mode="ro" Description="Generated NATS key." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="CA cert" Target="/etc/nats-certificates/ca.cer" Default="/mnt/user/appdata/openuem/certificates/ca/ca.cer" Mode="ro" Description="Generated CA certificate." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="nats.cfg" Target="/etc/nats.cfg" Default="/mnt/user/appdata/openuem/nats/nats.cfg" Mode="ro" Description="Generated NATS configuration." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="JetStream data" Target="/var/lib/jetstream/data" Default="/mnt/user/appdata/openuem/jetstream" Mode="rw" Description="JetStream persistent data." Type="Path" Display="always" Required="true" Mask="false"/>
+</Container>
